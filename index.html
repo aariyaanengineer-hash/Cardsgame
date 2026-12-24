@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22161f">
+<title>Better Together — a game for two</title>
+<style>
+:root{--bg:#21151e;--ink:#f9ece5;--muted:#c6aaa8;--peach:#f9c0a5;--rose:#c87183;--line:#50363f}
+*{box-sizing:border-box}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #f6cc7d;outline-offset:4px}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 5%,#4a2739 0%,#21151e 49%,#191119 100%);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;width:min(100%,1000px);margin:0 auto;padding:24px 34px;border-bottom:1px solid #ffffff18}.wordmark{font-family:Georgia,serif;font-size:21px;font-style:italic;letter-spacing:-.6px}.wordmark span{color:var(--peach);font-style:normal}.header-actions{display:flex;gap:8px;align-items:center}.head-btn{background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px 14px;border-radius:30px;display:flex;gap:8px;align-items:center}
+main{max-width:760px;width:100%;margin:auto;padding:32px 24px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--peach);font-weight:650;margin:0 0 8px}
+h1{font:normal clamp(42px,7vw,66px)/.99 Georgia,serif;letter-spacing:-2.7px;margin:0 0 13px}h1 i{color:var(--peach)}.intro{font-size:16px;color:var(--muted);margin:0 0 28px}
+.modes{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}.mode{color:var(--muted);background:#ffffff06;border:1px solid #ffffff18;padding:10px 15px;border-radius:100px;font-size:14px;white-space:nowrap;transition:.2s}.mode.active{background:var(--peach);color:#35202a;border-color:var(--peach);font-weight:650}.mode:hover:not(.active){background:#ffffff11;color:white}
+.turn{font-size:14px;color:var(--muted);margin-bottom:13px;display:flex;align-items:center;gap:9px}.turn strong{color:var(--ink);font-weight:600}.turn .dot{width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.stage{position:relative;width:min(100%,330px);margin:0 auto 25px;isolation:isolate}.stage:before,.stage:after{content:"";position:absolute;inset:6px 0 0;border-radius:20px;border:1px solid #805361;background:#4b2b3d;z-index:-1;transform:rotate(-5deg);box-shadow:0 12px 35px #100a10a0}.stage:after{transform:rotate(5deg);background:#623749;z-index:-2}
+.card{display:flex;width:100%;aspect-ratio: .79;min-height:350px;max-height:430px;flex-direction:column;justify-content:space-between;align-items:center;border:0;border-radius:19px;background:#eaa58c;color:#422838;position:relative;padding:24px 21px;box-shadow:0 22px 50px #100a10aa;overflow:hidden;transition:transform .25s ease,background .25s ease}.card:before{content:"";border:1px solid #723f5366;border-radius:12px;position:absolute;inset:10px;pointer-events:none}.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(110deg,transparent 0 3px,#fff1 3px 4px);opacity:.24}.card:hover{transform:translateY(-3px)}.card.revealed{cursor:default;background:#f9d6c3}.card.revealed:hover{transform:none}.card.romantic.revealed{background:#edb5c0}.card.playful.revealed{background:#efcc91}.card.bold.revealed{background:#d8b2db}.corner{font:italic 16px Georgia,serif;align-self:flex-start;z-index:1}.corner.bottom{align-self:flex-end;transform:rotate(180deg)}.card-center{position:relative;z-index:1;width:100%;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:14px}.card-art{font-family:Georgia,serif;font-size:96px;line-height:1;position:relative;display:grid;place-items:center;width:160px;height:160px;border:1px solid #7a465b88;border-radius:50%;outline:1px solid #7a465b55;outline-offset:7px}.spark{font-size:23px;position:absolute;top:0;right:5px}.spark.small{font-size:17px;top:auto;right:auto;bottom:-1px;left:4px}.card-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.card-title{font:normal 35px/1.1 Georgia,serif;letter-spacing:-1px}.card-dare{font:normal clamp(24px,5.5vw,32px)/1.18 Georgia,serif;letter-spacing:-.6px;overflow-wrap:anywhere}.card-hint{font-size:13px;color:#60424d;letter-spacing:.03em}.actions{display:flex;width:min(100%,330px);gap:9px;margin:0 auto}.primary,.secondary{padding:15px 20px;border-radius:12px;font-size:16px;font-weight:650;min-height:52px}.primary{background:var(--peach);border:1px solid var(--peach);color:#33202b;flex:1}.primary:hover{background:#ffd3bd}.secondary{background:#ffffff07;color:var(--ink);border:1px solid var(--line);flex:0 0 auto}.secondary:hover{background:#ffffff13}.hidden{display:none!important}.meta{margin:20px auto 0;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.meta span+span{border-left:1px solid #65424d;padding-left:12px}.progress{width:min(100%,330px);height:3px;background:#ffffff14;margin:13px auto 0;border-radius:3px;overflow:hidden}.progress div{height:100%;background:var(--peach);transition:width .3s}
+footer{font-size:13px;text-align:center;color:var(--muted);padding:13px 20px 20px}footer b{font-weight:500;color:#f2c0b5}
+dialog{background:#35232f;color:var(--ink);border:1px solid #745060;border-radius:22px;width:min(92vw,440px);padding:27px;box-shadow:0 20px 90px #0009}dialog::backdrop{background:#100b10c9;backdrop-filter:blur(4px)}.editor-dialog{max-height:90dvh;overflow:auto;width:min(94vw,560px)}.editor-dialog textarea{resize:vertical;width:100%;min-height:104px;background:#241820;color:var(--ink);border:1px solid #745060;border-radius:10px;padding:12px;font:inherit;line-height:1.45}.editor-tools{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}.editor-tools button{border:0;background:transparent;color:var(--peach);text-decoration:underline;font-size:14px;padding:6px 0}.editor-dialog .notice{font-size:13px;color:var(--muted);margin:10px 0 0}dialog h2{font:normal 32px Georgia,serif;margin:0 0 9px}dialog p{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 22px}label{display:block;color:var(--muted);font-size:14px;text-align:left;margin:15px 0 7px}input{border:1px solid #745060;border-radius:10px;background:#241820;color:var(--ink);padding:13px;width:100%}.dialog-actions{display:flex;gap:10px;margin-top:25px}.reset{margin-top:17px;border:0;background:none;color:var(--muted);text-decoration:underline;padding:9px 0}
+@media(max-width:480px){header{padding:16px 12px}.wordmark{font-size:19px}.head-btn{padding:8px 10px}.header-actions{gap:5px}.head-btn{font-size:13px}main{padding:24px 19px 13px}.intro{margin-bottom:20px;font-size:15px}.modes{gap:5px;margin-bottom:19px}.mode{padding:9px 12px;font-size:13px}.stage{width:min(100%,290px);margin-bottom:22px}.card{min-height:325px;max-height:385px}.card-art{width:130px;height:130px;font-size:80px}.actions,.progress{max-width:290px}footer{padding-bottom:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wordmark">better<span> ♥ </span>together</div><div class="header-actions"><button class="head-btn" id="editDeck">Edit dares</button><button class="head-btn" id="settings" aria-label="Edit player names and settings">⚙ Players</button></div></header>
+<main>
+<p class="eyebrow">A game for two</p>
+<h1>Pick a card.<br><i>Make a moment.</i></h1>
+<p class="intro">Take turns, see what fate has in store.</p>
+<nav class="modes" aria-label="Choose a dare deck">
+<button class="mode active" data-mode="all" aria-pressed="true">✧ Mix it up</button>
+<button class="mode" data-mode="romantic" aria-pressed="false">♡ Sweet</button>
+<button class="mode" data-mode="playful" aria-pressed="false">☼ Silly</button>
+<button class="mode" data-mode="bold" aria-pressed="false">♢ Flirty</button>
+</nav>
+<div class="turn"><span class="dot"></span><strong id="turn">Player 1’s turn</strong></div>
+<div class="stage">
+<button class="card" id="card" aria-label="Flip a random dare card">
+<span class="corner">B<span style="font-style:normal">♥</span>T</span>
+<span class="card-center" id="cardContent" aria-live="polite">
+<span class="card-art" aria-hidden="true">♥<span class="spark">✧</span><span class="spark small">✦</span></span>
+<span class="card-title">Your move.</span><span class="card-hint">Tap to reveal your dare</span>
+</span>
+<span class="corner bottom">B<span style="font-style:normal">♥</span>T</span>
+</button>
+</div>
+<div class="actions"><button class="primary" id="draw">Add your dares</button><button class="secondary hidden" id="skip">Pass</button></div>
+<div class="meta"><span id="remaining">0 cards ready</span><span id="completed">0 completed</span></div>
+<div class="progress" role="progressbar" aria-label="Deck progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div id="bar" style="width:0%"></div></div>
+</main>
+<footer><b>Good vibes only.</b> Either person can pass any dare, anytime.</footer>
+<dialog id="playerDialog"><form id="nameForm"><h2>Make it yours.</h2><p>Set your names and take turns sharing the deck.</p><label for="p1">Player one</label><input id="p1" maxlength="26" required autocomplete="off"><label for="p2">Player two</label><input id="p2" maxlength="26" required autocomplete="off"><div class="dialog-actions"><button class="primary" type="submit">Save names</button><button class="secondary" type="button" id="cancel">Cancel</button></div><button class="reset" type="button" id="restart">Start over and reshuffle</button></form></dialog>
+<dialog id="deckDialog" class="editor-dialog"><form id="deckForm"><h2>Your own deck.</h2><p>Type one dare per line. Use any category, or put everything in one. Mix it up draws from all three.</p>
+<label for="editRomantic">♡ Sweet</label><textarea id="editRomantic" placeholder="Type your dares here…"></textarea>
+<label for="editPlayful">☼ Silly</label><textarea id="editPlayful" placeholder="Type your dares here…"></textarea>
+<label for="editBold">♢ Flirty</label><textarea id="editBold" placeholder="Type your dares here…"></textarea>
+<div class="editor-tools"><button type="button" id="sample">Load sample dares</button><button type="button" id="clearDeck">Clear text</button></div>
+<p class="notice" id="editorCount" aria-live="polite">0 unique dares</p>
+<p class="notice">Saved only in this browser. Saving a changed deck starts a new round.</p>
+<div class="dialog-actions"><button class="primary" type="submit">Save and shuffle</button><button class="secondary" type="button" id="cancelDeck">Cancel</button></div></form></dialog>
+<script>
+// Optional starter dares. Your custom deck is managed in the in-page editor.
+const sampleDecks={
+romantic:[
+"Tell your partner three little things you love about them.",
+"Recreate your first greeting to each other.",
+"Give your partner a ten-second hug, if they want one.",
+"Describe your perfect date together in three sentences.",
+"Look into each other's eyes for 20 seconds without talking.",
+"Write a tiny love note and hand it to your partner.",
+"Give your partner a compliment they've never heard from you before.",
+"Hold hands and share one memory that makes you smile.",
+"Name one way your partner makes your life better.",
+"Invent a cute nickname for your partner and use it for the next three turns.",
+"Tell your partner about the moment you realized you liked them.",
+"Make a heart with your hands together and take a photo if you both want.",
+"Tell your partner one thing you're excited to do together.",
+"Choose a song that reminds you of your partner and explain why.",
+"Tell your partner something about them you admire.",
+"Plan a tiny surprise date using only things you already have.",
+"Give your partner a wholesome good-morning message as if it were tomorrow.",
+"Take turns saying one thing you're grateful for about each other.",
+"Describe your partner as a character in a romantic comedy.",
+"Share your favorite photo or memory of the two of you."],
+playful:[
+"Do your best impression of your partner for ten seconds.",
+"Make up a secret handshake together.",
+"Talk in a dramatic movie trailer voice until the next turn.",
+"Let your partner choose a funny pose for you to hold for ten seconds.",
+"Draw your partner with your eyes closed, then reveal the masterpiece.",
+"Try to make your partner laugh without touching them.",
+"Act out your favorite shared memory without speaking.",
+"Give a dramatic acceptance speech for winning Best Partner.",
+"Invent a silly couple name and defend your choice.",
+"Have a staring contest. First to laugh loses.",
+"Tell a terrible joke with a completely straight face.",
+"Do an imaginary runway walk across the room.",
+"Make up a commercial selling your partner's best quality.",
+"Describe your day as if it were an epic action movie.",
+"Imitate a cute animal until your partner guesses which one.",
+"Challenge your partner to a five-second dance-off.",
+"Make up a new emoji face for your relationship.",
+"Speak only in questions for the next 30 seconds.",
+"Create a ridiculous slogan for your relationship.",
+"Pick three random objects and tell a love story using them."],
+bold:[
+"Give your partner your best cheesy pickup line.",
+"Whisper a sweet compliment to your partner, if they're comfortable.",
+"Ask your partner for a kiss. A no is always okay.",
+"Slow dance together for 30 seconds, if you both feel like it.",
+"Flirt with your partner as if you're meeting for the first time.",
+"Tell your partner what you find most charming about them.",
+"Send your partner a flirty text while sitting beside them.",
+"Give your partner an exaggerated dramatic wink.",
+"Describe the cutest thing your partner does without realizing it.",
+"Ask your partner to choose your next cute pet name.",
+"Share a moment when your partner gave you butterflies.",
+"Tell your partner how you would ask them out all over again.",
+"Offer your partner a forehead kiss or a compliment — their choice.",
+"Describe your perfect movie-night cuddle setup.",
+"Make up an over-the-top romantic movie quote for your partner.",
+"Give your partner a playful, sincere compliment about their smile.",
+"Tell your partner what outfit or style of theirs you love.",
+"Hold hands for the next two turns if you both want to.",
+"Let your partner pick a sweet gesture for you to offer them.",
+"Say something romantic while trying not to smile."]
+};
+
+// All custom data stays on this device. No network requests are made by the game.
+const STORE='better-together-custom-v1';
+const categories=['romantic','playful','bold'];
+const labels={romantic:'♡ Sweet',playful:'☼ Silly',bold:'♢ Flirty'};
+const symbols={romantic:'♡',playful:'☼',bold:'♢'};
+const $=id=>document.getElementById(id);
+const fields={romantic:'editRomantic',playful:'editPlayful',bold:'editBold'};
+const emptyDeck=()=>({romantic:[],playful:[],bold:[]});
+function normalize(deck){
+ const seen=new Set(),result=emptyDeck();
+ for(const category of categories){
+  for(const item of (Array.isArray(deck?.[category])?deck[category]:[])){
+   if(typeof item!=='string')continue;
+   const dare=item.trim();
+   const key=dare.toLowerCase();
+   if(dare&&!seen.has(key)){seen.add(key);result[category].push(dare);}
+  }
+ }
+ return result;
+}
+let state={mode:'all',players:['Player 1','Player 2'],turn:0,used:[],completed:0,active:null,decks:emptyDeck()};
+try{
+ const saved=JSON.parse(localStorage.getItem(STORE));
+ if(saved&&typeof saved==='object'){
+  state={...state,...saved};
+  state.decks=normalize(state.decks);
+  if(!Array.isArray(state.players)||state.players.length!==2||!state.players.every(p=>typeof p==='string'))state.players=['Player 1','Player 2'];
+  if(!['all',...categories].includes(state.mode))state.mode='all';
+  state.turn=state.turn===1?1:0;
+  if(!Array.isArray(state.used))state.used=[];
+  if(!Number.isInteger(state.completed)||state.completed<0)state.completed=0;
+ }
+}catch{}
+const allCards=()=>categories.flatMap(category=>state.decks[category].map(dare=>({category,dare,id:JSON.stringify([category,dare])})));
+const findCard=id=>allCards().find(c=>c.id===id);
+state.used=state.used.filter(id=>findCard(id));
+if(!findCard(state.active))state.active=null;
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state))}catch{}};
+const pool=()=>allCards().filter(c=>state.mode==='all'||c.category===state.mode);
+const available=()=>pool().filter(c=>!state.used.includes(c.id));
+function render(){
+ const current=findCard(state.active),remaining=available().length,total=pool().length;
+ $('turn').textContent=state.players[state.turn]+"'s turn";
+ document.querySelectorAll('.mode').forEach(b=>{
+  const on=b.dataset.mode===state.mode;
+  b.classList.toggle('active',on);
+  b.setAttribute('aria-pressed',String(on));
+  b.disabled=!!current;
+ });
+ $('card').className='card'+(current?' revealed '+current.category:'');
+ $('card').setAttribute('aria-label',current?current.dare:!total?'Add your own dares':remaining?'Flip a random dare card':'Reshuffle deck');
+ $('card').setAttribute('aria-disabled',String(!!current));
+ $('cardContent').replaceChildren();
+ if(current){
+  const icon=document.createElement('span');icon.style.cssText='font:normal 50px Georgia,serif;line-height:1';icon.textContent=symbols[current.category];icon.setAttribute('aria-hidden','true');
+  const label=document.createElement('span');label.className='card-label';label.textContent=labels[current.category];
+  const dare=document.createElement('span');dare.className='card-dare';dare.textContent=current.dare;
+  // Long custom dares can scroll within the card rather than overflowing it.
+  dare.style.maxHeight='235px';dare.style.overflowY='auto';dare.style.width='100%';
+  $('cardContent').append(icon,label,dare);
+ }else{
+  $('cardContent').innerHTML='<span class="card-art" aria-hidden="true">♥<span class="spark">✧</span><span class="spark small">✦</span></span><span class="card-title">'+(!total?'Your own deck.':remaining?'Your move.':'That’s a wrap!')+'</span><span class="card-hint">'+(!total?'Add your own dares to begin':remaining?'Tap to reveal your dare':'Shuffle to play again')+'</span>';
+ }
+ $('draw').textContent=current?'Done!':!total?'Add your dares':remaining?'Flip a card':'Reshuffle deck';
+ $('skip').classList.toggle('hidden',!current);
+ $('remaining').textContent=remaining+' '+(remaining===1?'card':'cards')+' left';
+ $('completed').textContent=state.completed+' completed';
+ $('bar').style.width=(total?(total-remaining)/total*100:0)+'%';
+ const progress=document.querySelector('.progress');progress.setAttribute('aria-valuemax',Math.max(1,total));progress.setAttribute('aria-valuenow',total-remaining);
+ save();
+}
+function pick(){
+ if(state.active)return;
+ if(!pool().length){openEditor();return;}
+ const options=available();
+ if(!options.length){
+  const ids=new Set(pool().map(c=>c.id));state.used=state.used.filter(id=>!ids.has(id));render();return;
+ }
+ const card=options[Math.floor(Math.random()*options.length)];
+ state.used.push(card.id);state.active=card.id;render();
+}
+function finish(done){
+ if(!state.active)return;
+ if(done)state.completed++;
+ state.active=null;state.turn=1-state.turn;render();
+}
+function readEditor(){
+ return normalize(Object.fromEntries(categories.map(category=>[category,$(fields[category]).value.split(/\r?\n/)])));
+}
+function updateCount(){
+ const deck=readEditor(),count=categories.reduce((n,cat)=>n+deck[cat].length,0);
+ $('editorCount').textContent=count+' unique '+(count===1?'dare':'dares');
+}
+function fillEditor(deck){
+ for(const category of categories)$(fields[category]).value=deck[category].join('\n');
+ updateCount();
+}
+function openEditor(){fillEditor(state.decks);$('deckDialog').showModal();}
+$('card').addEventListener('click',pick);
+$('draw').addEventListener('click',()=>state.active?finish(true):pick());
+$('skip').addEventListener('click',()=>finish(false));
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{if(state.active)return;state.mode=b.dataset.mode;render();}));
+$('editDeck').addEventListener('click',openEditor);
+for(const category of categories)$(fields[category]).addEventListener('input',updateCount);
+$('sample').addEventListener('click',()=>fillEditor(sampleDecks));
+$('clearDeck').addEventListener('click',()=>fillEditor(emptyDeck()));
+$('cancelDeck').addEventListener('click',()=>$('deckDialog').close());
+$('deckForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const next=readEditor();
+ if(JSON.stringify(next)!==JSON.stringify(state.decks)){
+  state.decks=next;state.used=[];state.completed=0;state.turn=0;state.active=null;
+  if(!pool().length)state.mode='all';
+ }
+ $('deckDialog').close();render();
+});
+$('settings').addEventListener('click',()=>{
+ $('p1').value=state.players[0];$('p2').value=state.players[1];$('playerDialog').showModal();
+});
+$('cancel').addEventListener('click',()=>$('playerDialog').close());
+$('nameForm').addEventListener('submit',e=>{
+ e.preventDefault();state.players=[$('p1').value.trim()||'Player 1',$('p2').value.trim()||'Player 2'];$('playerDialog').close();render();
+});
+$('restart').addEventListener('click',()=>{state={...state,turn:0,used:[],completed:0,active:null};$('playerDialog').close();render();});
+render();
+
+</script>
+</body>
+</html>
